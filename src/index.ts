@@ -471,10 +471,10 @@ export class ConditionalStatement {
     const rightAgg = cloneDeep(cond.aggregate);
 
     // Split each subject into its path segments.
-    const leftPath  = this.subjectValue.split('.');   // e.g. ['data','type']
-    const rightPath = cond.subjectValue.split('.');   // e.g. ['data','status']
+    const leftPath  = this.subjectValue.split('.');
+    const rightPath = cond.subjectValue.split('.');
 
-    // Compute the longest common prefix.
+    // Compute the longest common prefix on the two paths.
     const prefix: string[] = [];
     for (let i = 0; i < Math.min(leftPath.length, rightPath.length); i++) {
       if (leftPath[i] === rightPath[i]) {
@@ -490,9 +490,9 @@ export class ConditionalStatement {
       const subTree2 = get(rightAgg, prefix);
 
       // Get the conditions from the left-hand side.
-      const leftBranches = ('$or' in (subTree1 as any))
-                         ? (subTree1 as any).$or
-                         : [subTree1];
+      const leftBranches = ('$or' in (subTree1 as any)) ?
+        (subTree1 as any).$or :
+        [subTree1];
 
       // The right-hand side is a single new branch.
       const rightBranch = subTree2;
