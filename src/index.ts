@@ -453,32 +453,8 @@ export class ConditionalStatement {
     const leftAgg  = cloneDeep(this.aggregate);
     const rightAgg = cloneDeep(cond.aggregate);
 
-    // Merge the left subtree and right subtree
-    // This handles the simple-key AND logic.
-    const merged = merge({}, leftAgg, rightAgg);
-
-    // Check if the right condition had a top-level $or
-    // If so, hoist it out so it's alongside 'data' (or whichever keys).
-    if ((rightAgg as any).$or) {
-      // Remove $or from rightAgg level under any nested objects
-      // and reattach it at the 'merged' root.
-      const orArray = (rightAgg as any).$or as object[];
-
-      // Remove nested $or inside the merged object:
-      // We need to find and remove it wherever it landed.
-      // For simplicity, we know we merged rightAgg entirely, so:
-      delete (merged as any).$or;
-
-      // Build the final combined aggregate with hoisted OR.
-      return (new ConditionalStatement(
-        { ...merged, $or: orArray },
-        this.subjectValue
-      ));
-    }
-
-    // No OR to hoist, just return the merged AND.
     return (new ConditionalStatement(
-      merged,
+      merge({}, leftAgg, rightAgg),
       this.subjectValue
     ));
   }

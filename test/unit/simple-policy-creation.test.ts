@@ -788,6 +788,9 @@ describe('Simple SNS Policy', () => {
     // Create a typed statement with a boolean value.
     const statement_3 = when('data.bool').includes(true, false);
     strictEqual(deepEqual(statement_3.value(), value_3), true);
+
+    // Invalid typed statement.
+    throws(() => when('data.foo').includes());
   });
 
   /**
